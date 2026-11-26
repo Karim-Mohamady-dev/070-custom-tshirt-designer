@@ -10,6 +10,14 @@ const SHIRT_COLORS = [
   { id: 'navy', hex: '#1e3a5f', nameEn: 'Navy', nameAr: 'كحلي' },
   { id: 'red', hex: '#9b2c2c', nameEn: 'Brick red', nameAr: 'أحمر قرميدي' },
 ]
+const GALLERY_PHOTOS = [
+  { src: 'https://images.pexels.com/photos/9749119/pexels-photo-9749119.jpeg?cs=tinysrgb&dpr=1&w=500', altKey: 'gallery.alt1' },
+  { src: 'https://images.pexels.com/photos/12989242/pexels-photo-12989242.jpeg?cs=tinysrgb&dpr=1&w=500', altKey: 'gallery.alt2' },
+  { src: 'https://images.pexels.com/photos/9558716/pexels-photo-9558716.jpeg?cs=tinysrgb&dpr=1&w=500', altKey: 'gallery.alt3' },
+  { src: 'https://images.pexels.com/photos/4784707/pexels-photo-4784707.jpeg?cs=tinysrgb&dpr=1&w=500', altKey: 'gallery.alt4' },
+  { src: 'https://images.pexels.com/photos/13794572/pexels-photo-13794572.jpeg?cs=tinysrgb&dpr=1&w=500', altKey: 'gallery.alt5' },
+  { src: 'https://images.pexels.com/photos/2325404/pexels-photo-2325404.jpeg?cs=tinysrgb&dpr=1&w=500', altKey: 'gallery.alt6' }
+]
 const SIZES = ['S', 'M', 'L', 'XL', '2XL']
 const BASE_PRICE = 19.87
 const PRINT_FEE = 4.13
@@ -107,6 +115,7 @@ export default function App() {
               </div>
             ))}
           </div>
+          <img src="https://images.pexels.com/photos/8217483/pexels-photo-8217483.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt={lang === 'ar' ? 'شخص يرتدي تيشيرت أبيض' : 'Person wearing a white t-shirt'} loading="lazy" className="mx-auto mt-12 w-full max-w-3xl rounded-2xl object-cover" />
         </section>
 
         <section id="designer" className="mx-auto max-w-6xl px-4 py-16">
@@ -177,6 +186,17 @@ export default function App() {
               <button onClick={saveDesign} className="button-md motion-hover w-full rounded-lg border border-[#0f766e] px-3 py-2 text-[#0f766e] hover:bg-[#f0fdfa] active:scale-[0.98]">{t('saved.save')}</button>
               {saveMsg && <p className="body-6 rounded-lg bg-green-50 p-4 text-green-800" role="status">{saveMsg}</p>}
             </div>
+          </div>
+        </section>
+
+        <section id="gallery" className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="gallery-title">
+          <h2 id="gallery-title" className="heading-3">{t('gallery.title')}</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {GALLERY_PHOTOS.map((g) => (
+              <figure key={g.src} className="overflow-hidden rounded-2xl border border-[#e3e3e3] bg-white">
+                <img src={g.src} alt={t(g.altKey)} loading="lazy" className="h-64 w-full object-cover" />
+              </figure>
+            ))}
           </div>
         </section>
 
